@@ -3,257 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trình Phát Nhạc & Xử Lý Âm Thanh</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background: linear-gradient(135deg, #1e1e2f, #2a2a40);
-            color: #fff;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .player-container {
-            background: #252538;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            width: 100%;
-            max-width: 450px;
-            padding: 30px;
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            color: #00d2ff;
-        }
-
-        .upload-section {
-            margin-bottom: 25px;
-        }
-
-        input[type="file"] {
-            display: none;
-        }
-
-        .upload-btn {
-            background: #00d2ff;
-            color: #1e1e2f;
-            padding: 10px 20px;
-            border-radius: 30px;
-            cursor: pointer;
-            font-weight: bold;
-            display: inline-block;
-            transition: 0.3s;
-        }
-
-        .upload-btn:hover {
-            background: #00a8cc;
-        }
-
-        .track-info {
-            margin-bottom: 25px;
-        }
-
-        .track-title {
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-            word-break: break-all;
-        }
-
-        .controls-group {
-            margin-bottom: 20px;
-            background: #1e1e2f;
-            padding: 15px;
-            border-radius: 10px;
-            text-align: left;
-        }
-
-        .controls-group label {
-            display: block;
-            font-size: 0.9rem;
-            margin-bottom: 5px;
-            color: #b0b0c3;
-        }
-
-        .range-control {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        input[type="range"] {
-            flex: 1;
-            margin-right: 10px;
-            accent-color: #00d2ff;
-        }
-
-        .value-display {
-            font-size: 0.9rem;
-            min-width: 45px;
-            text-align: right;
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-top: 20px;
-        }
-
-        button.btn {
-            background: #3a3a55;
-            color: #fff;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: 0.3s;
-            flex: 1;
-        }
-
-        button.btn:hover {
-            background: #4a4a6a;
-        }
-
-        button.active-mode {
-            background: #00d2ff;
-            color: #1e1e2f;
-        }
-
-        .main-controls {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .main-controls button {
-            background: #00d2ff;
-            color: #1e1e2f;
-            border: none;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .main-controls button:hover {
-            transform: scale(1.05);
-        }
-    </style>
-</head>
-<body>
-
-    <div class="player-container">
-        <h1>Trình Phát Nhạc Pro</h1>
-        
-        <div class="upload-section">
-            <label for="audio-file" class="upload-btn">Chọn File Nhạc</label>
-            <input type="file" id="audio-file" accept="audio/*">
-        </div>
-
-        <div class="track-info">
-            <div class="track-title" id="track-title">Chưa có bài hát nào</div>
-            <audio id="audio-element" style="width: 100%; margin-top: 10px;" controls></audio>
-        </div>
-
-        <div class="controls-group">
-            <label for="keyRange">Chỉnh Tone (Pitch): <span id="keyVal">0</span></label>
-            <div class="range-control">
-                <input type="range" id="keyRange" min="-12" max="12" value="0">
-                <span class="value-display" id="keyValDisplay">0</span>
-            </div>
-        </div>
-
-        <div class="controls-group">
-            <label for="tempoRange">Tốc độ (Tempo): <span id="tempoVal">100%</span></label>
-            <div class="range-control">
-                <input type="range" id="tempoRange" min="50" max="150" value="100">
-                <span class="value-display" id="tempoValDisplay">100%</span>
-            </div>
-        </div>
-
-        <div class="action-buttons">
-            <button class="btn" id="btn-vocal" onclick="toggleVocal()">Tách Vocal</button>
-            <button class="btn" onclick="resetTone()">Mặc Định</button>
-        </div>
-    </div>
-
+    <title>HẢI YẾN KARAOKE - Hệ Thống KTV VIP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.2/peerjs.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
-        const audioFile = document.getElementById('audio-file');
-        const audioElement = document.getElementById('audio-element');
-        const trackTitle = document.getElementById('track-title');
-        const keyRange = document.getElementById('keyRange');
-        const keyVal = document.getElementById('keyVal');
-        const keyValDisplay = document.getElementById('keyValDisplay');
-        const tempoRange = document.getElementById('tempoRange');
-        const tempoVal = document.getElementById('tempoVal');
-        const tempoValDisplay = document.getElementById('tempoValDisplay');
-
-        audioFile.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const fileURL = URL.createObjectURL(file);
-                audioElement.src = fileURL;
-                trackTitle.textContent = file.name;
-                audioElement.play();
-            }
-        });
-
-        keyRange.addEventListener('input', function() {
-            keyVal.textContent = keyRange.value;
-            keyValDisplay.textContent = keyRange.value;
-            // Giả lập thay đổi pitch trên thẻ audio cơ bản
-            audioElement.preservesPitch = false;
-            audioElement.playbackRate = Math.pow(2, keyRange.value / 12) * (tempoRange.value / 100);
-        });
-
-        tempoRange.addEventListener('input', function() {
-            tempoVal.textContent = tempoRange.value + '%';
-            tempoValDisplay.textContent = tempoRange.value + '%';
-            audioElement.playbackRate = (tempoRange.value / 100);
-        });
-
-        // Xử lý bật/tắt tách giọng hát (Vocal Remover giả lập)
-        let isVocalOn = false;
-        function toggleVocal() {
-            isVocalOn = !isVocalOn;
-            const btn = document.getElementById('btn-vocal');
-            if (isVocalOn) {
-                btn.classList.add('active-mode');
-                btn.textContent = 'Đã Tách Vocal';
-            } else {
-                btn.classList.remove('active-mode');
-                btn.textContent = 'Tách Vocal';
-            }
-        }
-
-        function resetTone() {
-            keyRange.value = 0;
-            keyVal.textContent = '0';
-            keyValDisplay.textContent = '0';
-            tempoRange.value = 100;
-            tempoVal.textContent = '100%';
-            tempoValDisplay.textContent = '100%';
-            if(audioElement) {
-                audioElement.playbackRate = 1.0;
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0B0F19',
+                        gold: '#F59E0B',
+                        neon: '#8B5CF6',
+                        glass: 'rgba(255, 255, 255, 0.05)'
+                    }
+                }
             }
         }
     </script>
-</body>
-</html>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+        body { font-family: 'Montserrat', sans-serif; background-color: #0B0F19; color: #ffffff; overflow-x: hidden; }
+        .glass-panel { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .glass-btn { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.3s ease; }
+        .glass-btn:hover { background: rgba(255, 255, 255, 0.2); border-color: #F59E0B; }
+        .gold-gradient { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
+        .neon-gradient { background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%); }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0B0F19; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4B5563; }
+    </style>
+</head>
+<body class="bg-dark text-white min-h-screen">
+
+    <!-- VIEW: MÀN HÌNH TV (HOST) -->
+    <div id="tv-view" class="relative w-screen h-screen overflow-hidden flex flex-col justify-between hidden">
+        <!-- YouTube Player Background / Container -->
+        <div class="absolute inset-0 w-full h-full pointer-events-none">
+            <div id="youtube-player" class="w-full h-full scale-125"></div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-dark/80 pointer-events-none"></div>
+
+        <!-- TV Header -->
+        <div class="relative z-10 p-6 flex justify-between items-center glass-panel m-4 rounded-2xl">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-xl gold-gradient flex items-center justify-center text-dark font-black text-2xl shadow-lg shadow-gold/30">HY</div>
+                <div>
+                    <h1 class="text-2xl font-black tracking-wider text-transparent bg-clip-text gold-gradient">HẢI YẾN KARAOKE</h1>
+                    <p class="text-xs text-gray-400">Hệ Thống Karaoke Gia Đình VIP</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="px-4 py-2 rounded-xl glass-panel flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></span>
+                    <span class="text-sm font-semibold">Phòng: <span id="tv-room-id" class="text-gold font-bold">----</span></span>
+                </div>
+                <button onclick="toggleFullscreen()" class="glass-btn p-3 rounded-xl text-gold hover:text-white"><i class="fa-solid fa-expand"></i></button>
+            </div>
+        </div>
+
+        <!-- TV Ticker / Center Status -->
+        <div class="relative z-10 flex-grow flex items-center justify-center px-6 pointer-events-none">
+            <div id="tv-idle-screen" class="text-center glass-panel p-10 rounded-3xl max-w-xl mx-auto pointer-events-auto">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-full gold-gradient flex items-center justify-center text-dark text-3xl animate-bounce">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-2">Sẵn Sàng Ca Hát</h2>
+                <p class="text-gray-400 mb-6">Quét mã QR bên dưới bằng điện thoại để kết nối và chọn bài hát yêu thích của bạn!</p>
+                <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-neon/20 text-neon border border-neon/30">
+                    <i class="fa-solid fa-wifi"></i> <span>Đã kết nối máy chủ P2P</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TV Footer Ticker & QR Box -->
+        <div class="relative z-10 p-6 flex justify-between items-end">
+            <!-- Current Playing Info -->
+            <div class="glass-panel p-4 rounded-2xl max-w-md w-full flex items-center space-x-4">
+                <div id="tv-current-thumb" class="w-16 h-16 rounded-xl bg-gray-800 bg-cover bg-center shrink-0"></div>
+                <div class="overflow-hidden">
+                    <div class="text-xs text-gold font-semibold uppercase tracking-wider mb-1"><i class="fa-solid fa-compact-disc animate-spin"></i> Đang phát</div>
+                    <div id="tv-current-title" class="font-bold truncate">Chưa có bài hát</div>
+                    <div id="tv-next-title" class="text-xs text-gray-400 truncate mt-1">Tiếp theo: Đang chờ...</div>
+                </div>
+            </div>
+
+            <!-- QR Code Box -->
+            <div class="glass-panel p-3 rounded-2xl flex items-center space-x-3 cursor-pointer group" onclick="toggleQRPopup()">
+                <div id="tv-qrcode" class="bg-white p-2 rounded-xl"></div>
+                <div>
+                    <p class="text-xs font-bold text-gold">QUÉT MÃ QR</p>
+                    <p class="text-[10px] text-gray-300">Để chọn bài trên điện thoại</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW: ĐIỀU KHIỂN ĐIỆN THOẠI (REMOTE) -->
+    <div id="remote-view" class="max-w-md mx-auto min-h-screen flex flex-col justify-between pb-24 hidden">
+        <!-- Remote Header -->
+        <div class="sticky top-0 z-40 glass-panel p-4 border-x-0 border-t-0 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 rounded-lg gold-gradient flex items-center justify-center text-dark font-bold text-sm">HY</div>
+                <span class="font-black tracking-wider text-transparent bg-clip-text gold-gradient">HẢI YẾN KTV</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span id="remote-connection-status" class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                <span id="remote-room-badge" class="text-xs font-bold px-2 py-1 rounded bg-white/10 text-gold">Phòng: ----</span>
+                <button onclick="openSettings()" class="glass-btn p-2 rounded-lg text-sm"><i class="fa-solid fa-gear"></i></button>
+            </div>
+        </div>
+
+        <!-- Main Remote Content -->
+        <div class="p-4 flex-grow space-y-4">
+            <!-- Tabs -->
+            <div class="flex rounded-xl glass-panel p-1">
+                <button onclick="switchTab('search')" id="tab-btn-search" class="flex-1 py-2 rounded-lg font-bold text-sm bg-gold text-dark transition-all">Tìm Kiếm</button>
+                <button onclick="switchTab('queue')" id="tab-btn-queue" class="flex-1 py-2 rounded-lg font-bold text-sm text-gray-400 transition-all">Danh Sách Chờ (<span id="queue-count">0</span>)</button>
+            </div>
+
+            <!-- Tab 1: Search -->
+            <div id="tab-search" class="space-y-4">
+                <div class="relative">
+                    <input type="text" id="search-input" placeholder="Nhập tên bài hát, ca sĩ..." class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3.5 pl-12 text-sm focus:outline-none focus:border-gold transition-all">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-gray-400"></i>
+                    <button onclick="searchYouTube()" class="absolute right-2 top-2 px-4 py-2 gold-gradient text-dark font-bold rounded-xl text-xs">Tìm</button>
+                </div>
+                <div class="flex items-center justify-between px-1">
+                    <span class="text-xs text-gray-400">Tự động thêm từ khóa "Karaoke"</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="auto-karaoke-toggle" checked class="sr-only peer">
+                        <div class="w-9 h-5 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-gold"></div>
+                    </label>
+                </div>
+                <div id="search-results" class="space-y-3">
+                    <!-- Results loaded here -->
+                    <div class="text-center py-12 text-gray-500">
+                        <i class="fa-solid fa-music text-4xl mb-3 opacity-30"></i>
+                        <p class="text-sm">Nhập từ khóa để tìm kiếm bài hát</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Queue -->
+            <div id="tab-queue" class="space-y-3 hidden">
+                <div class="flex justify-between items-center px-1">
+                    <h3 class="font-bold text-sm">Danh Sách Phát Hiện Tại</h3>
+                    <button onclick="clearQueue()" class="text-xs text-red-400 hover:text-red-300"><i class="fa-solid fa-trash-can"></i> Xóa tất cả</button>
+                </div>
+                <div id="queue-list" class="space-y-3">
+                    <!-- Queue items loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Mini Player Control Bar (Fixed bottom on Remote) -->
+        <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto glass-panel border-x-0 border-b-0 p-3 z-40">
+            <div class="flex items-center justify-between mb-2 px-1">
+                <div class="truncate flex-grow mr-2">
+                    <div id="remote-current-title" class="text-xs font-bold truncate text-gold">Chưa phát bài nào</div>
+                </div>
+                <div class="flex items-center space-x-2 shrink-0">
+                    <button onclick="adjustVolume(-10)" class="w-7 h-7 rounded-lg glass-btn flex items-center justify-center text-xs"><i class="fa-solid fa-volume-low"></i></button>
+                    <button onclick="adjustVolume(10)" class="w-7 h-7 rounded-lg glass-btn flex items-center justify-center text-xs"><i class="fa-solid fa-volume-high"></i></button>
+                </div>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+                <button onclick="sendRemoteCommand('replay')" class="glass-btn py-2.5 rounded-xl font-bold text-xs flex flex-col items-center justify-center"><i class="fa-solid fa-rotate-left mb-1"></i> Phát Lại</button>
+                <button onclick="sendRemoteCommand('togglePlay')" id="remote-play-btn" class="glass-btn py-2.5 rounded-xl font-bold text-xs flex flex-col items-center justify-center"><i class="fa-solid fa-pause mb-1"></i> Tạm Dừng</button>
+                <button onclick="sendRemoteCommand('next')" class="glass-btn py-2.5 rounded-xl font-bold text-xs flex
