@@ -3,95 +3,257 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đồng Hồ Điện Tử</title>
+    <title>Trình Phát Nhạc & Xử Lý Âm Thanh</title>
     <style>
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
+            background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+            color: #fff;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #fff;
+            padding: 20px;
         }
 
-        .clock-container {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 40px 60px;
-            border-radius: 20px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+        .player-container {
+            background: #252538;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
             text-align: center;
         }
 
-        .time {
-            font-size: 5rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            background: linear-gradient(45deg, #00dbde, #fc00ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 15px;
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #00d2ff;
         }
 
-        .date {
-            font-size: 1.5rem;
-            color: #a0aab2;
-            letter-spacing: 1px;
-            font-weight: 300;
+        .upload-section {
+            margin-bottom: 25px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .upload-btn {
+            background: #00d2ff;
+            color: #1e1e2f;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .upload-btn:hover {
+            background: #00a8cc;
+        }
+
+        .track-info {
+            margin-bottom: 25px;
+        }
+
+        .track-title {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            word-break: break-all;
+        }
+
+        .controls-group {
+            margin-bottom: 20px;
+            background: #1e1e2f;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .controls-group label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: #b0b0c3;
+        }
+
+        .range-control {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            margin-right: 10px;
+            accent-color: #00d2ff;
+        }
+
+        .value-display {
+            font-size: 0.9rem;
+            min-width: 45px;
+            text-align: right;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        button.btn {
+            background: #3a3a55;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            flex: 1;
+        }
+
+        button.btn:hover {
+            background: #4a4a6a;
+        }
+
+        button.active-mode {
+            background: #00d2ff;
+            color: #1e1e2f;
+        }
+
+        .main-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .main-controls button {
+            background: #00d2ff;
+            color: #1e1e2f;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .main-controls button:hover {
+            transform: scale(1.05);
         }
     </style>
 </head>
 <body>
 
-    <div class="clock-container">
-        <div class="time" id="time">00:00:00</div>
-        <div class="date" id="date">Thứ Hai, 01/01/2024</div>
+    <div class="player-container">
+        <h1>Trình Phát Nhạc Pro</h1>
+        
+        <div class="upload-section">
+            <label for="audio-file" class="upload-btn">Chọn File Nhạc</label>
+            <input type="file" id="audio-file" accept="audio/*">
+        </div>
+
+        <div class="track-info">
+            <div class="track-title" id="track-title">Chưa có bài hát nào</div>
+            <audio id="audio-element" style="width: 100%; margin-top: 10px;" controls></audio>
+        </div>
+
+        <div class="controls-group">
+            <label for="keyRange">Chỉnh Tone (Pitch): <span id="keyVal">0</span></label>
+            <div class="range-control">
+                <input type="range" id="keyRange" min="-12" max="12" value="0">
+                <span class="value-display" id="keyValDisplay">0</span>
+            </div>
+        </div>
+
+        <div class="controls-group">
+            <label for="tempoRange">Tốc độ (Tempo): <span id="tempoVal">100%</span></label>
+            <div class="range-control">
+                <input type="range" id="tempoRange" min="50" max="150" value="100">
+                <span class="value-display" id="tempoValDisplay">100%</span>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn" id="btn-vocal" onclick="toggleVocal()">Tách Vocal</button>
+            <button class="btn" onclick="resetTone()">Mặc Định</button>
+        </div>
     </div>
 
     <script>
-        function updateClock() {
-            const now = new Date();
+        const audioFile = document.getElementById('audio-file');
+        const audioElement = document.getElementById('audio-element');
+        const trackTitle = document.getElementById('track-title');
+        const keyRange = document.getElementById('keyRange');
+        const keyVal = document.getElementById('keyVal');
+        const keyValDisplay = document.getElementById('keyValDisplay');
+        const tempoRange = document.getElementById('tempoRange');
+        const tempoVal = document.getElementById('tempoVal');
+        const tempoValDisplay = document.getElementById('tempoValDisplay');
 
-            // Lấy giờ, phút, giây
-            let hours = now.getHours();
-            let minutes = now.getMinutes();
-            let seconds = now.getSeconds();
+        audioFile.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const fileURL = URL.createObjectURL(file);
+                audioElement.src = fileURL;
+                trackTitle.textContent = file.name;
+                audioElement.play();
+            }
+        });
 
-            // Định dạng luôn có 2 chữ số
-            hours = hours < 10 ? '0' + hours : hours;
-            minutes = minutes < 10 ? '0' + minutes : minutes;
-            seconds = seconds < 10 ? '0' + seconds : seconds;
+        keyRange.addEventListener('input', function() {
+            keyVal.textContent = keyRange.value;
+            keyValDisplay.textContent = keyRange.value;
+            // Giả lập thay đổi pitch trên thẻ audio cơ bản
+            audioElement.preservesPitch = false;
+            audioElement.playbackRate = Math.pow(2, keyRange.value / 12) * (tempoRange.value / 100);
+        });
 
-            const timeString = `${hours}:${minutes}:${seconds}`;
-            document.getElementById('time').textContent = timeString;
+        tempoRange.addEventListener('input', function() {
+            tempoVal.textContent = tempoRange.value + '%';
+            tempoValDisplay.textContent = tempoRange.value + '%';
+            audioElement.playbackRate = (tempoRange.value / 100);
+        });
 
-            // Lấy ngày, tháng, năm, thứ
-            const daysOfWeek = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-            const dayName = daysOfWeek[now.getDay()];
-            
-            const day = String(now.getDate()).padStart(2, '0');
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const year = now.getFullYear();
-
-            const dateString = `${dayName}, ${day}/${month}/${year}`;
-            document.getElementById('date').textContent = dateString;
+        // Xử lý bật/tắt tách giọng hát (Vocal Remover giả lập)
+        let isVocalOn = false;
+        function toggleVocal() {
+            isVocalOn = !isVocalOn;
+            const btn = document.getElementById('btn-vocal');
+            if (isVocalOn) {
+                btn.classList.add('active-mode');
+                btn.textContent = 'Đã Tách Vocal';
+            } else {
+                btn.classList.remove('active-mode');
+                btn.textContent = 'Tách Vocal';
+            }
         }
 
-        // Chạy ngay lập tức khi tải trang
-        updateClock();
-
-        // Cập nhật mỗi giây
-        setInterval(updateClock, 1000);
+        function resetTone() {
+            keyRange.value = 0;
+            keyVal.textContent = '0';
+            keyValDisplay.textContent = '0';
+            tempoRange.value = 100;
+            tempoVal.textContent = '100%';
+            tempoValDisplay.textContent = '100%';
+            if(audioElement) {
+                audioElement.playbackRate = 1.0;
+            }
+        }
     </script>
-
 </body>
 </html>
