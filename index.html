@@ -1,27 +1,373 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HẢI YẾN KARAOKE</title>
-    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.2/dist/peerjs.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
-    <style>
-        :root {
-            --bg-color: #090d16;
-            --gold: #f59e0b;
-            --gold-light: #fbbf24;
-            --dark-card: #111827;
-            --border-color: #1f2937;
-            --text-main: #ffffff;
-            --text-muted: #9ca3af;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; }
-        .hidden { display: none !important; }
-        
-        /* TV Layout */
-        #tv-container { width: 100vw; height: 100vh; position: relative; display: flex; flex-direction: column; justify-content: space-between; background: #000; }
-        .tv-header { position: absolute; top: 20px; left: 20px; z-index: 10; display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.6); padding: 10px 20px; border-radius: 30px; border: 1px solid var(--gold); }
-        .tv-header h1 { color: var(--gold); font-size: 24px; text-transform: uppercase; letter-spacing: 2px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jukebox App</title>
+<style>
+:root {
+  --bg: #0b0f19;
+  --surface: #131b2e;
+  --surface-light: #1e293b;
+  --gold: #f59e0b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --purple: #8b5cf6;
+  --text-muted: #94a3b8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background: var(--bg); color: #fff; max-width: 600px; margin: 0 auto; padding-bottom: 80px; min-height: 100vh; }
+
+header {
+  background: var(--surface); padding: 14px 16px; position: sticky; top: 0; z-index: 25;
+  border-bottom: 1px solid var(--surface-light); display: flex; justify-content: space-between; align-items: center;
+}
+.logo { font-weight: 800; font-size: 1.1rem; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+.status-badge { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; background: var(--surface-light); padding: 4px 10px; border-radius: 20px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
+.dot.online { background: var(--success); box-shadow: 0 0 8px var(--success); }
+
+.search-box { padding: 12px 16px; background: var(--bg); position: sticky; top: 53px; z-index: 25; }
+.search-input-wrap { display: flex; gap: 8px; }
+.search-input-wrap input {
+  flex: 1; background: var(--surface); border: 1px solid var(--surface-light); color: #fff;
+  padding: 12px 14px; border-radius: 10px; font-size: 1rem; outline: none;
+}
+.search-input-wrap input:focus { border-color: var(--gold); }
+.btn-search {
+  background: var(--gold); color: #000; border: none; padding: 0 18px; border-radius: 10px;
+  font-weight: 700; font-size: 0.95rem; cursor: pointer;
+}
+
+.tabs { display: flex; padding: 0 16px; gap: 10px; margin-bottom: 10px; }
+.tab-btn {
+  flex: 1; padding: 10px; background: var(--surface); border: 1px solid var(--surface-light);
+  color: var(--text-muted); border-radius: 8px; font-weight: 700; cursor: pointer; text-align: center;
+}
+.tab-btn.active { background: rgba(245, 158, 11, 0.15); border-color: var(--gold); color: var(--gold); }
+
+.song-list { padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+.song-card {
+  background: var(--surface); border-radius: 12px; padding: 10px; display: flex; gap: 12px;
+  align-items: center; border: 1px solid var(--surface-light);
+}
+.song-thumb { width: 96px; height: 54px; border-radius: 8px; object-fit: cover; background: #000; flex-shrink: 0; }
+.song-info { flex: 1; min-width: 0; }
+.song-title { font-size: 0.92rem; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3; }
+.song-channel { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+
+.song-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+.btn-act {
+  border: none; padding: 7px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+.btn-add { background: var(--surface-light); color: #fff; border: 1px solid #334155; }
+.btn-now { background: var(--gold); color: #000; }
+
+.queue-item {
+  background: var(--surface); border-radius: 12px; padding: 12px; border: 1px solid var(--surface-light);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.q-index {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--surface-light); color: var(--gold);
+  font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.q-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.btn-q {
+  width: 34px; height: 34px; border-radius: 8px; border: 1px solid #334155; background: var(--surface-light);
+  color: #fff; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.btn-q:disabled { opacity: 0.3; cursor: not-allowed; }
+.btn-q.play { background: var(--gold); color: #000; border: none; }
+.btn-q.del { background: rgba(239, 68, 68, 0.15); color: var(--danger); border-color: rgba(239, 68, 68, 0.3); }
+
+.remote-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; max-width: 600px; margin: 0 auto;
+  background: rgba(19, 27, 46, 0.95); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--surface-light); padding: 10px 16px;
+  display: flex; justify-content: space-around; align-items: center; z-index: 40;
+}
+.btn-ctrl {
+  background: var(--surface-light); border: 1px solid #334155; color: #fff;
+  padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+}
+.btn-ctrl.primary { background: var(--purple); border: none; }
+
+.modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 50;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-box { background: var(--surface); padding: 20px; border-radius: 16px; width: 100%; max-width: 400px; border: 1px solid var(--surface-light); }
+.modal-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+.modal-input { width: 100%; background: var(--bg); border: 1px solid var(--surface-light); color: #fff; padding: 10px; border-radius: 8px; margin-bottom: 12px; outline: none; }
+.modal-btn { width: 100%; background: var(--gold); color: #000; border: none; padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+
+.hidden { display: none !important; }
+.tab-content { display: none; }
+.tab-content.active { display: flex; flex-direction: column; gap: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🎵 Jukebox</div>
+  <div class="status-badge" onclick="openApiKeyModal()" style="cursor: pointer;">
+    <div class="dot" id="connectionDot"></div>
+    <span id="connectionText">Chưa cấu hình</span>
+  </div>
+</header>
+
+<div class="search-box">
+  <div class="search-input-wrap">
+    <input type="text" id="searchInput" placeholder="Tìm kiếm bài hát trên YouTube...">
+    <button class="btn-search" onclick="searchSongs()">Tìm</button>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('search', this)">Tìm kiếm</button>
+  <button class="tab-btn" onclick="switchTab('queue', this)">Hàng đợi (<span id="queueCount">0</span>)</button>
+</div>
+
+<div class="tab-content active" id="tab-search">
+  <div class="song-list" id="searchResults">
+    <div style="text-align: center; color: var(--text-muted); padding: 40px 0;">Nhập từ khóa để tìm kiếm bài hát</div>
+  </div>
+</div>
+
+<div class="tab-content" id="tab-queue">
+  <div class="song-list" id="queueResults">
+    <div style="text-align: center; color: var(--text-muted); padding: 40px 0;">Hàng đợi trống</div>
+  </div>
+</div>
+
+<div class="remote-bar">
+  <button class="btn-ctrl" onclick="prevSong()">⏮ Trước</button>
+  <button class="btn-ctrl primary" onclick="togglePlayState()" id="playPauseBtn">⏯ Play/Pause</button>
+  <button class="btn-ctrl" onclick="nextSong()">Tiếp ⏭</button>
+  <button class="btn-ctrl" onclick="openApiKeyModal()">⚙ Cài đặt</button>
+</div>
+
+<div class="modal hidden" id="apiKeyModal">
+  <div class="modal-box">
+    <div class="modal-title">Cài đặt YouTube API Key</div>
+    <input type="text" class="modal-input" id="apiKeyInput" placeholder="Nhập YouTube Data API v3 Key...">
+    <button class="modal-btn" onclick="saveApiKey()">Lưu & Kết nối</button>
+  </div>
+</div>
+
+<div style="display:none;" id="playerContainer"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+let apiKey = localStorage.getItem('yt_api_key') || '';
+let queue = JSON.parse(localStorage.getItem('jukebox_queue') || '[]');
+let currentPlayingIndex = -1;
+let player = null;
+let isPlayerReady = false;
+
+window.onload = () => {
+  if (!apiKey) {
+    document.getElementById('apiKeyModal').classList.remove('hidden');
+  } else {
+    updateConnectionStatus(true);
+  }
+  renderQueue();
+};
+
+function openApiKeyModal() {
+  document.getElementById('apiKeyInput').value = apiKey;
+  document.getElementById('apiKeyModal').classList.remove('hidden');
+}
+
+function saveApiKey() {
+  const val = document.getElementById('apiKeyInput').value.trim();
+  if (val) {
+    apiKey = val;
+    localStorage.setItem('yt_api_key', apiKey);
+    document.getElementById('apiKeyModal').classList.add('hidden');
+    updateConnectionStatus(true);
+  }
+}
+
+function updateConnectionStatus(status) {
+  const dot = document.getElementById('connectionDot');
+  const text = document.getElementById('connectionText');
+  if (status && apiKey) {
+    dot.classList.add('online');
+    text.textContent = 'Đã kết nối';
+  } else {
+    dot.classList.remove('online');
+    text.textContent = 'Chưa cấu hình';
+  }
+}
+
+function switchTab(tabName, el) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-' + tabName).classList.add('active');
+}
+
+async function searchSongs() {
+  const query = document.getElementById('searchInput').value.trim();
+  if (!query) return;
+  if (!apiKey) {
+    openApiKeyModal();
+    return;
+  }
+
+  const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=15&q=${encodeURIComponent(query)}&key=${apiKey}`;
+  
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    if (data.items) {
+      renderSearchResults(data.items);
+    } else if (data.error) {
+      alert('Lỗi API: ' + data.error.message);
+    }
+  } catch (err) {
+    alert('Không thể kết nối tới YouTube API');
+  }
+}
+
+function renderSearchResults(items) {
+  const container = document.getElementById('searchResults');
+  container.innerHTML = items.map(item => {
+    const song = {
+      id: item.id.videoId,
+      title: item.snippet.title,
+      channel: item.snippet.channelTitle,
+      thumb: item.snippet.thumbnails.medium.url
+    };
+    return `
+      <div class="song-card">
+        <img src="${song.thumb}" class="song-thumb">
+        <div class="song-info">
+          <div class="song-title">${song.title}</div>
+          <div class="song-channel">${song.channel}</div>
+        </div>
+        <div class="song-actions">
+          <button class="btn-act btn-add" onclick='addToQueue(${JSON.stringify(song)})'>➕ Thêm</button>
+          <button class="btn-act btn-now" onclick='playNow(${JSON.stringify(song)})'>▶ Ngay</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function addToQueue(song) {
+  queue.push(song);
+  saveQueue();
+  renderQueue();
+  if (currentPlayingIndex === -1 && queue.length === 1) {
+    playQueueIndex(0);
+  }
+}
+
+function playNow(song) {
+  queue.unshift(song);
+  saveQueue();
+  renderQueue();
+  playQueueIndex(0);
+}
+
+function saveQueue() {
+  localStorage.setItem('jukebox_queue', JSON.stringify(queue));
+  document.getElementById('queueCount').textContent = queue.length;
+}
+
+function renderQueue() {
+  saveQueue();
+  const container = document.getElementById('queueResults');
+  if (queue.length === 0) {
+    container.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 40px 0;">Hàng đợi trống</div>';
+    return;
+  }
+
+  container.innerHTML = queue.map((song, idx) => `
+    <div class="queue-item" style="${idx === currentPlayingIndex ? 'border-color: var(--gold); background: rgba(245,158,11,0.05);' : ''}">
+      <div class="q-index">${idx + 1}</div>
+      <img src="${song.thumb}" class="song-thumb" style="width: 64px; height: 36px;">
+      <div class="song-info">
+        <div class="song-title">${song.title}</div>
+        <div class="song-channel">${song.channel}</div>
+      </div>
+      <div class="q-controls">
+        <button class="btn-q play" onclick="playQueueIndex(${idx})">▶</button>
+        <button class="btn-q del" onclick="removeFromQueue(${idx})">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function removeFromQueue(idx) {
+  queue.splice(idx, 1);
+  if (currentPlayingIndex === idx) {
+    currentPlayingIndex = -1;
+    if (queue.length > 0) {
+      playQueueIndex(0);
+    } else {
+      if (player && player.stopVideo) player.stopVideo();
+    }
+  } else if (currentPlayingIndex > idx) {
+    currentPlayingIndex--;
+  }
+  renderQueue();
+}
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('playerContainer', {
+    height: '0',
+    width: '0',
+    events: {
+      'onReady': () => { isPlayerReady = true; },
+      'onStateChange': onPlayerStateChange
+    }
+  });
+}
+
+function playQueueIndex(idx) {
+  if (idx < 0 || idx >= queue.length) return;
+  currentPlayingIndex = idx;
+  renderQueue();
+  const song = queue[idx];
+  if (isPlayerReady && player) {
+    player.loadVideoById(song.id);
+  }
+}
+
+function onPlayerStateChange(event) {
+  if (event.data === YT.PlayerState.ENDED) {
+    nextSong();
+  }
+}
+
+function nextSong() {
+  if (queue.length === 0) return;
+  let nextIdx = currentPlayingIndex + 1;
+  if (nextIdx >= queue.length) nextIdx = 0;
+  playQueueIndex(nextIdx);
+}
+
+function prevSong() {
+  if (queue.length === 0) return;
+  let prevIdx = currentPlayingIndex - 1;
+  if (prevIdx < 0) prevIdx = queue.length - 1;
+  playQueueIndex(prevIdx);
+}
+
+function togglePlayState() {
+  if (!isPlayerReady || !player) return;
+  const state = player.getPlayerState();
+  if (state === YT.PlayerState.PLAYING) {
+    player.pauseVideo();
+  } else {
+    player.playVideo();
+  }
+}
+</script>
+</body>
+</html>
