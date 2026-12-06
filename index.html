@@ -3,85 +3,293 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang Chủ - Bản Cũ</title>
+    <title>ỨNG DỤNG KARAOKE HẢI YẾN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            color: #333;
-            line-height: 1.6;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding-bottom: 60px;
         }
+
         header {
-            background: #333;
-            color: #fff;
-            padding: 1rem;
             text-align: center;
+            padding: 40px 20px 20px 20px;
+            max-width: 900px;
         }
-        .container {
-            max-width: 800px;
-            margin: 2rem auto;
-            background: #fff;
-            padding: 2rem;
-            border-radius: 5px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
+
         h1 {
-            margin-bottom: 1rem;
-            color: #444;
+            font-size: 3rem;
+            background: linear-gradient(45deg, #ff007f, #ff7b00, #ffff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(255, 0, 127, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
         }
-        p {
-            margin-bottom: 1rem;
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
+            }
+            to {
+                filter: drop-shadow(0 0 15px rgba(255, 0, 127, 0.8));
+            }
         }
-        .btn {
-            display: inline-block;
-            background: #007BFF;
-            color: #fff;
-            padding: 0.5rem 1rem;
-            text-decoration: none;
-            border-radius: 3px;
-            cursor: pointer;
-            border: none;
+
+        .intro-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #ddd;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
         }
-        .btn:hover {
-            background: #0056b3;
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(15, 15, 30, 0.7);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 0, 127, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+            box-shadow: 0 0 40px rgba(255, 0, 127, 0.2);
         }
-        footer {
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .app-card {
+            background: linear-gradient(145deg, rgba(30, 30, 60, 0.8), rgba(20, 20, 40, 0.9));
+            border-radius: 15px;
+            padding: 25px;
             text-align: center;
-            margin-top: 2rem;
-            color: #777;
+            text-decoration: none;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .app-card:hover::before {
+            left: 100%;
+        }
+
+        .app-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: #ff007f;
+            box-shadow: 0 15px 30px rgba(255, 0, 127, 0.4);
+        }
+
+        .app-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .app-card:hover .app-icon {
+            transform: rotate(360deg);
+        }
+
+        .icon-1 { background: linear-gradient(135deg, #ff416c, #ff4b2b); color: #fff; }
+        .icon-2 { background: linear-gradient(135deg, #8e2de2, #4a00e0); color: #fff; }
+        .icon-3 { background: linear-gradient(135deg, #00b4db, #0083b0); color: #fff; }
+        .icon-4 { background: linear-gradient(135deg, #f7ff00, #db36a4); color: #fff; }
+        .icon-5 { background: linear-gradient(135deg, #11998e, #38ef7d); color: #fff; }
+        .icon-6 { background: linear-gradient(135deg, #fc4a1a, #f7b733); color: #fff; }
+        .icon-7 { background: linear-gradient(135deg, #ff0844, #ffb199); color: #fff; }
+
+        .app-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .app-desc {
             font-size: 0.9rem;
+            color: #aaa;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .app-btn {
+            background: transparent;
+            border: 2px solid #ff007f;
+            color: #ff007f;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .app-card:hover .app-btn {
+            background: #ff007f;
+            color: #fff;
+            box-shadow: 0 0 15px #ff007f;
+        }
+
+        .ticker-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 20, 0.95);
+            border-top: 2px solid #ff007f;
+            overflow: hidden;
+            padding: 12px 0;
+            z-index: 1000;
+            box-shadow: 0 -5px 20px rgba(255, 0, 127, 0.4);
+        }
+
+        .ticker-text {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 15s linear infinite;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ff007f, #00ffff, #ffff00, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: ticker 20s linear infinite, blinkText 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(100vw); }
+            100% { transform: translateX(-100%); }
+        }
+
+        @keyframes blinkText {
+            0% { filter: drop-shadow(0 0 2px rgba(255, 0, 127, 0.5)); opacity: 0.8; }
+            100% { filter: drop-shadow(0 0 12px rgba(0, 255, 255, 0.9)); opacity: 1; }
+        }
+
+        @media(max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 20px; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Hệ Thống - Phiên Bản Cũ (Stable)</h1>
+        <h1>Ứng Dụng Karaoke Hải Yến</h1>
+        <div class="intro-box">
+            Chào mừng bạn đến với hệ sinh thái giải trí âm nhạc đỉnh cao! Tổng hợp các ứng dụng web karaoke chuyên nghiệp, âm thanh sống động, kho bài hát phong phú giúp bạn thỏa mãn đam mê ca hát mọi lúc, mọi nơi hoàn toàn miễn phí.
+        </div>
     </header>
 
     <div class="container">
-        <h2>Chào mừng bạn đến với phiên bản gốc</h2>
-        <p>Bản cập nhật mới đã được gỡ bỏ theo yêu cầu. Hệ thống đang chạy trên phiên bản ổn định trước đây.</p>
-        <p id="status">Trạng thái: Hoạt động bình thường</p>
-        <button class="btn" id="actionBtn">Nhấn vào đây</button>
+        <div class="apps-grid">
+            
+            <a href="https://haiyenkaraok-z5kedqwz.manus.space" target="_blank" class="app-card">
+                <div class="app-icon icon-1"><i class="fas fa-microphone-alt"></i></div>
+                <div class="app-title">Hải Yến Karaoke Pro 1</div>
+                <div class="app-desc">Trải nghiệm phòng hát trực tuyến với âm thanh chuẩn studio và hiệu ứng sống động.</div>
+                <div class="app-btn">Truy Cập</div>
+            </a>
+
+            <a href="https://haiyenktv-yf4dxtms.manus.space" target="_blank" class="app-card">
+                <div class="app-icon icon-2"><i class="fas fa-music"></i></div>
+                <div class="app-title">Hải Yến KTV VIP 2</div>
+                <div class="app-desc">Kho nhạc beat cực khủng, cập nhật các ca khúc hot hit mới nhất trên thị trường.</div>
+                <div class="app-btn">Truy Cập</div>
+            </a>
+
+            <a href="https://haiyenktv-k4nbxs6g.manus.space" target="_blank" class="app-card">
+                <div class="app-icon icon-3"><i class="fas fa-headphones-alt"></i></div>
+                <div class="app-title">Hải Yến KTV Remix 3</div>
+                <div class="app-desc">Thế giới nhạc sống, remix, dance cực bốc cho các tín đồ ưa chuộng sự sôi động.</div>
+                <div class="app-btn">Truy Cập</div>
+            </a>
+
+            <a href="https://hatvui-7s2qjvsp.manus.space" target="_blank" class="app-card">
+                <div class="app-icon icon-4"><i class="fas fa-smile-beam"></i></div>
+                <div class="app-title">Hát Vui Studio 4</div>
+                <div class="app-desc">Ứng dụng giải trí vui nhộn, thỏa sức ca hát cùng bạn bè người thân mọi lúc.</div>
+                <div class="app-btn">Truy Cập</div>
+            </a>
+
+            <a href="https://haiyenkaraok-v7mrdekj.manus.space" target="_blank" class="app-card">
+                <div class="app-icon icon-5"><i class="fas fa-compact-disc"></i></div>
+                <div class="app-title">Hải Yến Gold 5</div>
+                <div class="app-desc">Giao diện sang trọng, tính năng chấm điểm thông minh chuẩn xác từng nốt nhạc.</div>
+                <div class="app-btn">Truy Cập</div>
+            </a>
+
+            <a href="https://haiyenkaraok-qfislxuo.manus.space" target="_blank" class="app-card">
+                <div class="app-icon icon-6"><i class="fas fa-fire"></i></div>
+                <div class="app-title">Hải Yến Trending 6</div>
+                <div class="app-desc">Nơi tổng hợp các bản hit thịnh hành được yêu thích nhất hiện nay.</div>
+                <div class="app-btn">Truy Cập</div>
+            </a>
+
+            <a href="https://haiyen-4v6wfx9h.manus.space" target="_blank" class="app-card">
+                <div class="app-icon icon-7"><i class="fas fa-star"></i></div>
+                <div class="app-title">Hải Yến Stars 7</div>
+                <div class="app-desc">Tỏa sáng như ngôi sao với không gian biểu diễn chuyên nghiệp ngay trên trình duyệt.</div>
+                <div class="app-btn">Truy Cập</div>
+            </a>
+
+        </div>
     </div>
 
-    <footer>
-        <p>&copy; 2023 Bản Cũ - All Rights Reserved.</p>
-    </footer>
+    <div class="ticker-container">
+        <div class="ticker-text">
+            🌟 HẢI YẾN KARAOKE &nbsp;&bull;&nbsp; HẢI YẾN KTV &nbsp;&bull;&nbsp; ĐỈNH CAO ÂM NHẠC TRỰC TUYẾN &nbsp;&bull;&nbsp; CHÚC BẠN CÓ NHỮNG GIÂY PHÚT GIẢI TRÍ THỰC SỰ THĂNG HOA &nbsp;&bull;&nbsp; HẢI YẾN KTV 🌟
+        </div>
+    </div>
 
     <script>
-        document.getElementById('actionBtn').addEventListener('click', function() {
-            const statusEl = document.getElementById('status');
-            statusEl.textContent = 'Trạng thái: Đã nhấp nút trên phiên bản cũ!';
-            statusEl.style.color = 'green';
+        // Hiệu ứng tương tác nhỏ nếu cần
+        document.addEventListener("DOMContentLoaded", function() {
+            console.log("Hải Yến Karaoke Hub Loaded Successfully!");
         });
     </script>
-
 </body>
 </html>
