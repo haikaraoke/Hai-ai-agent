@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang Chủ</title>
+    <title>Trang Chủ - Bản Cũ</title>
     <style>
         * {
             margin: 0;
@@ -12,56 +12,76 @@
         }
         body {
             font-family: Arial, sans-serif;
-            background-color: #f4f4f9;
+            background-color: #f4f4f4;
             color: #333;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+            line-height: 1.6;
+        }
+        header {
+            background: #333;
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
         }
         .container {
-            text-align: center;
+            max-width: 800px;
+            margin: 2rem auto;
             background: #fff;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         }
         h1 {
-            margin-bottom: 20px;
-            color: #007bff;
+            margin-bottom: 1rem;
+            color: #444;
         }
-        button {
-            padding: 10px 20px;
-            font-size: 16px;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 5px;
+        p {
+            margin-bottom: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #007BFF;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 3px;
             cursor: pointer;
-            transition: background 0.3s;
+            border: none;
         }
-        button:hover {
-            background-color: #0056b3;
+        .btn:hover {
+            background: #0056b3;
         }
-        #message {
-            margin-top: 20px;
-            font-size: 18px;
-            color: #28a745;
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #777;
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
+
+    <header>
+        <h1>Hệ Thống - Phiên Bản Cũ (Stable)</h1>
+    </header>
+
     <div class="container">
-        <h1>Chào mừng đến với website!</h1>
-        <button id="clickBtn">Nhấn vào đây</button>
-        <div id="message"></div>
+        <h2>Chào mừng bạn đến với phiên bản gốc</h2>
+        <p>Bản cập nhật mới đã được gỡ bỏ theo yêu cầu. Hệ thống đang chạy trên phiên bản ổn định trước đây.</p>
+        <p id="status">Trạng thái: Hoạt động bình thường</p>
+        <button class="btn" id="actionBtn">Nhấn vào đây</button>
     </div>
 
+    <footer>
+        <p>&copy; 2023 Bản Cũ - All Rights Reserved.</p>
+    </footer>
+
     <script>
-        document.getElementById('clickBtn').addEventListener('click', function() {
-            const messageDiv = document.getElementById('message');
-            messageDiv.textContent = 'Bạn đã bấm nút thành công!';
+        document.getElementById('actionBtn').addEventListener('click', function() {
+            const statusEl = document.getElementById('status');
+            statusEl.textContent = 'Trạng thái: Đã nhấp nút trên phiên bản cũ!';
+            statusEl.style.color = 'green';
         });
     </script>
+
 </body>
 </html>
