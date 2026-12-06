@@ -3,349 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ỨNG DỤNG KARAOKE HẢI YẾN</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <title>Trang Chủ</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Montserrat', sans-serif;
         }
-
         body {
-            background: #0a041a;
-            color: #ffffff;
-            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
             display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Hiệu ứng nền động */
-        body::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 20%, rgba(255, 0, 128, 0.15) 0%, transparent 40%),
-                        radial-gradient(circle at 80% 80%, rgba(0, 242, 254, 0.15) 0%, transparent 40%),
-                        radial-gradient(circle at 50% 50%, rgba(120, 0, 255, 0.1) 0%, transparent 60%);
-            z-index: -1;
-        }
-
-        header {
-            text-align: center;
-            padding: 40px 20px 20px 20px;
-            background: linear-gradient(180deg, rgba(20, 10, 40, 0.8) 0%, transparent 100%);
-        }
-
-        .logo-title {
-            font-size: 3rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            background: linear-gradient(45deg, #ff007f, #7928ca, #00f2fe);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 30px rgba(255, 0, 127, 0.5);
-            margin-bottom: 15px;
-            letter-spacing: 2px;
-            animation: glow 3s ease-in-out infinite alternate;
-        }
-
-        @keyframes glow {
-            from {
-                filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.5));
-            }
-            to {
-                filter: drop-shadow(0 0 15px rgba(255, 0, 127, 0.8));
-            }
-        }
-
-        .intro-box {
-            max-width: 800px;
-            margin: 0 auto 30px auto;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-
-        .intro-box p {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            color: #e0e0e0;
-        }
-
-        .intro-box span {
-            color: #00f2fe;
-            font-weight: 600;
-        }
-
-        .main-container {
-            max-width: 1200px;
-            width: 90%;
-            margin: 0 auto 50px auto;
-            background: rgba(15, 10, 30, 0.6);
-            border: 2px solid rgba(255, 0, 127, 0.3);
-            border-radius: 25px;
-            padding: 40px;
-            box-shadow: 0 0 50px rgba(121, 40, 202, 0.2), inset 0 0 20px rgba(0, 242, 254, 0.1);
-            backdrop-filter: blur(15px);
-            flex: 1;
-        }
-
-        .apps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .app-card {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 25px;
-            text-align: center;
-            text-decoration: none;
-            color: white;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
             justify-content: center;
+            align-items: center;
+            height: 100vh;
         }
-
-        .app-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            transition: 0.5s;
+        .container {
+            text-align: center;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         }
-
-        .app-card:hover::before {
-            left: 100%;
-        }
-
-        .app-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            border-color: #ff007f;
-            box-shadow: 0 15px 30px rgba(255, 0, 127, 0.3), 0 0 20px rgba(0, 242, 254, 0.2);
-            background: linear-gradient(135deg, rgba(255, 0, 127, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
-        }
-
-        .app-icon {
-            font-size: 3rem;
+        h1 {
             margin-bottom: 20px;
-            background: linear-gradient(45deg, #ff007f, #00f2fe);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            transition: transform 0.3s ease;
+            color: #007bff;
         }
-
-        .app-card:hover .app-icon {
-            transform: scale(1.15) rotate(5deg);
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
         }
-
-        .app-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            color: #ffffff;
+        button:hover {
+            background-color: #0056b3;
         }
-
-        .app-desc {
-            font-size: 0.9rem;
-            color: #b0b0b0;
-        }
-
-        /* Ticker Footer */
-        footer {
-            background: rgba(5, 2, 15, 0.9);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 15px 0;
-            overflow: hidden;
-            width: 100%;
-        }
-
-        .ticker-wrap {
-            width: 100%;
-            overflow: hidden;
-            white-space: nowrap;
-            box-sizing: border-box;
-        }
-
-        .ticker {
-            display: inline-block;
-            animation: ticker 25s linear infinite;
-        }
-
-        .ticker-item {
-            display: inline-block;
-            padding: 0 30px;
-            font-size: 1.5rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            background: linear-gradient(45deg, #ff007f, #00f2fe, #ff007f);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: colorShift 2s infinite alternate, pulseText 1s ease-in-out infinite;
-            letter-spacing: 3px;
-        }
-
-        @keyframes ticker {
-            0% { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(-50%, 0, 0); }
-        }
-
-        @keyframes pulseText {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-            100% { transform: scale(1); }
-        }
-
-        @keyframes colorShift {
-            0% { filter: drop-shadow(0 0 8px rgba(255, 0, 127, 0.8)); }
-            100% { filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.8)); }
-        }
-
-        @media (max-width: 768px) {
-            .logo-title {
-                font-size: 2rem;
-            }
-            .main-container {
-                padding: 20px;
-            }
+        #message {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #28a745;
         }
     </style>
 </head>
 <body>
-
-    <header>
-        <h1 class="logo-title"><i class="fa-solid fa-microphone-lines"></i> ỨNG DỤNG KARAOKE HẢI YẾN</h1>
-        <div class="intro-box">
-            <p>Chào mừng bạn đến với hệ sinh thái giải trí đỉnh cao của <span>Hải Yến Karaoke</span>! Nơi tổng hợp các ứng dụng web karaoke hiện đại, mượt khoẻ và sống động nhất. Thả ga ca hát, kết nối âm nhạc mọi lúc mọi nơi chỉ với một cú click.</p>
-        </div>
-    </header>
-
-    <div class="main-container">
-        <div class="apps-grid">
-            <!-- App 1 -->
-            <a href="https://haiyenkaraok-z5kedqwz.manus.space" target="_blank" class="app-card">
-                <div class="app-icon"><i class="fa-solid fa-compact-disc"></i></div>
-                <div class="app-title">Hải Yến Karaoke Pro 1</div>
-                <div class="app-desc">Phòng hát trực tuyến chất lượng cao, âm thanh sống động.</div>
-            </a>
-
-            <!-- App 2 -->
-            <a href="https://haiyenktv-yf4dxtms.manus.space" target="_blank" class="app-card">
-                <div class="app-icon"><i class="fa-solid fa-music"></i></div>
-                <div class="app-title">Hải Yến KTV VIP</div>
-                <div class="app-desc">Kho beat nhạc khổng lồ, cập nhật các bản hit mới nhất.</div>
-            </a>
-
-            <!-- App 3 -->
-            <a href="https://haiyenktv-k4nbxs6g.manus.space" target="_blank" class="app-card">
-                <div class="app-icon"><i class="fa-solid fa-radio"></i></div>
-                <div class="app-title">Hải Yến Studio</div>
-                <div class="app-desc">Trải nghiệm không gian karaoke chuẩn phòng thu chuyên nghiệp.</div>
-            </a>
-
-            <!-- App 4 -->
-            <a href="https://hatvui-7s2qjvsp.manus.space" target="_blank" class="app-card">
-                <div class="app-icon"><i class="fa-solid fa-face-laugh-beam"></i></div>
-                <div class="app-title">Hát Vui Together</div>
-                <div class="app-desc">Giao lưu ca hát giải trí vui vẻ cùng bạn bè bốn phương.</div>
-            </a>
-
-            <!-- App 5 -->
-            <a href="https://haiyenkaraok-v7mrdekj.manus.space" target="_blank" class="app-card">
-                <div class="app-icon"><i class="fa-solid fa-record-vinyl"></i></div>
-                <div class="app-title">Hải Yến Remix</div>
-                <div class="app-desc">Thế giới nhạc điện tử, remix sôi động cực chất.</div>
-            </a>
-
-            <!-- App 6 -->
-            <a href="https://haiyenkaraok-qfislxuo.manus.space" target="_blank" class="app-card">
-                <div class="app-icon"><i class="fa-solid fa-guitar"></i></div>
-                <div class="app-title">Hải Yến Acoustic</div>
-                <div class="app-desc">Nơi thăng hoa cảm xúc cùng những giai điệu mộc mạc.</div>
-            </a>
-
-            <!-- App 7 -->
-            <a href="https://haiyen-4v6wfx9h.manus.space" target="_blank" class="app-card">
-                <div class="app-icon"><i class="fa-solid fa-star"></i></div>
-                <div class="app-title">Hải Yến All-In-One</div>
-                <div class="app-desc">Trạm giải trí tổng hợp tất cả các tiện ích đặc sắc nhất.</div>
-            </a>
-        </div>
+    <div class="container">
+        <h1>Chào mừng đến với website!</h1>
+        <button id="clickBtn">Nhấn vào đây</button>
+        <div id="message"></div>
     </div>
 
-    <footer>
-        <div class="ticker-wrap">
-            <div class="ticker">
-                <span class="ticker-item"><i class="fa-solid fa-crown"></i> HẢI YẾN KARAOKE <i class="fa-solid fa-crown"></i></span>
-                <span class="ticker-item"><i class="fa-solid fa-fire"></i> HẢI YẾN KTV <i class="fa-solid fa-fire"></i></span>
-                <span class="ticker-item"><i class="fa-solid fa-headphones-simple"></i> THẾ GIỚI ÂM NHẠC ĐỈNH CAO <i class="fa-solid fa-headphones-simple"></i></span>
-                <span class="ticker-item"><i class="fa-solid fa-crown"></i> HẢI YẾN KARAOKE <i class="fa-solid fa-crown"></i></span>
-                <span class="ticker-item"><i class="fa-solid fa-fire"></i> HẢI YẾN KTV <i class="fa-solid fa-fire"></i></span>
-                <span class="ticker-item"><i class="fa-solid fa-headphones-simple"></i> THẾ GIỚI ÂM NHẠC ĐỈNH CAO <i class="fa-solid fa-headphones-simple"></i></span>
-            </div>
-        </div>
-    </footer>
-
     <script>
-        // Hiệu ứng tương tác nhỏ cho các card ứng dụng khi nhấp chuột
-        document.querySelectorAll('.app-card').forEach(card => {
-            card.addEventListener('click', (e) => {
-                // Tạo hiệu ứng sóng nhẹ khi click
-                let ripple = document.createElement('span');
-                ripple.style.position = 'absolute';
-                ripple.style.background = 'rgba(255, 255, 255, 0.4)';
-                ripple.style.borderRadius = '50%';
-                ripple.style.transform = 'scale(0)';
-                ripple.style.animation = 'rippleAnim 0.6s linear';
-                ripple.style.pointerEvents = 'none';
-                
-                let rect = card.getBoundingClientRect();
-                let size = Math.max(rect.width, rect.height);
-                ripple.style.width = ripple.style.height = `${size}px`;
-                ripple.style.left = `${e.clientX - rect.left - size/2}px`;
-                ripple.style.top = `${e.clientY - rect.top - size/2}px`;
-                
-                card.appendChild(ripple);
-                setTimeout(() => ripple.remove(), 600);
-            });
+        document.getElementById('clickBtn').addEventListener('click', function() {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = 'Bạn đã bấm nút thành công!';
         });
-
-        // Thêm CSS động cho hiệu ứng ripple
-        const styleSheet = document.createElement("style");
-        styleSheet.type = "text/css";
-        styleSheet.innerHTML = `
-            @keyframes rippleAnim {
-                to {
-                    transform: scale(4);
-                    opacity: 0;
-                }
-            }
-            .app-card {
-                position: relative;
-                overflow: hidden;
-            }
-        `;
-        document.head.appendChild(styleSheet);
     </script>
 </body>
 </html>
