@@ -1,547 +1,351 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>HẢI YẾN KARAOKE - Hệ Thống Karaoke Gia Đình</title>
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.2/dist/peerjs.min.js"></script>
-  <style>
-    :root {
-      --bg: #090d16;
-      --surface: #131b2e;
-      --surface-light: #1e293b;
-      --gold: #f59e0b;
-      --gold-hover: #d97706;
-      --purple: #8b5cf6;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --danger: #ef4444;
-      --success: #10b981;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); overflow-x: hidden; user-select: none; }
-    .hidden { display: none !important; }
-    
-    /* ================= TV MODE ================= */
-    #tv-view { width: 100vw; height: 100vh; position: relative; overflow: hidden; background: #000; }
-    #player-container { width: 100%; height: 100%; pointer-events: none; }
-    #tv-header {
-      position: absolute; top: 20px; left: 25px; z-index: 20;
-      background: rgba(9, 13, 22, 0.75); backdrop-filter: blur(8px);
-      padding: 10px 20px; border-radius: 12px; border: 1px solid rgba(245, 158, 11, 0.3);
-      display: flex; align-items: center; gap: 12px;
-    }
-    .brand-title { font-weight: 800; font-size: 1.3rem; color: var(--gold); letter-spacing: 1px; text-shadow: 0 2px 10px rgba(245,158,11,0.4); }
-    .room-badge { background: var(--purple); color: #fff; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ỨNG DỤNG KARAOKE HẢI YẾN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
 
-    #tv-standby {
-      position: absolute; inset: 0; z-index: 15;
-      background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
-    }
-    #tv-standby h1 { font-size: 2.8rem; color: var(--gold); margin-bottom: 10px; letter-spacing: 2px; }
-    #tv-standby p { color: var(--text-muted); font-size: 1.2rem; margin-bottom: 25px; }
-    .qr-box-large { background: #fff; padding: 16px; border-radius: 16px; box-shadow: 0 0 40px rgba(245, 158, 11, 0.3); margin-bottom: 20px; }
-    .btn-start-tv {
-      background: linear-gradient(135deg, var(--gold), #ea580c); color: #000; font-weight: 800;
-      border: none; padding: 14px 32px; border-radius: 50px; font-size: 1.1rem; cursor: pointer;
-      box-shadow: 0 4px 20px rgba(245, 158, 11, 0.5); transition: transform 0.2s;
-    }
-    .btn-start-tv:active { transform: scale(0.95); }
+        body {
+            background: #0a041a;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
 
-    #tv-qr-corner {
-      position: absolute; bottom: 75px; right: 25px; z-index: 20;
-      background: rgba(255, 255, 255, 0.95); padding: 10px; border-radius: 12px;
-      text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.6); transition: opacity 0.3s;
-    }
-    #tv-qr-corner span { display: block; color: #000; font-size: 0.75rem; font-weight: 800; margin-top: 5px; }
+        /* Hiệu ứng nền động */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 20%, rgba(255, 0, 128, 0.15) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 80%, rgba(0, 242, 254, 0.15) 0%, transparent 40%),
+                        radial-gradient(circle at 50% 50%, rgba(120, 0, 255, 0.1) 0%, transparent 60%);
+            z-index: -1;
+        }
 
-    #tv-ticker {
-      position: absolute; bottom: 0; left: 0; right: 0; height: 54px; z-index: 20;
-      background: rgba(9, 13, 22, 0.9); border-top: 1px solid rgba(245, 158, 11, 0.3);
-      display: flex; align-items: center; padding: 0 25px; gap: 30px; font-size: 1.05rem;
-    }
-    .ticker-item { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 48%; }
-    .ticker-label { color: var(--gold); font-weight: 700; margin-right: 6px; }
+        header {
+            text-align: center;
+            padding: 40px 20px 20px 20px;
+            background: linear-gradient(180deg, rgba(20, 10, 40, 0.8) 0%, transparent 100%);
+        }
 
-    /* ================= MOBILE REMOTE MODE ================= */
-    #mobile-view { max-width: 600px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 85px; }
-    .mob-header {
-      background: var(--surface); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid var(--surface-light); position: sticky; top: 0; z-index: 30;
-    }
-    .mob-header .brand-title { font-size: 1.1rem; }
-    .conn-status { font-size: 0.8rem; display: flex; align-items: center; gap: 6px; color: var(--text-muted); }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
-    .dot.connected { background: var(--success); }
+        .logo-title {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ff007f, #7928ca, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 0, 127, 0.5);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
 
-    .mob-content { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
-    
-    /* Connect Screen */
-    #connect-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; gap: 20px; flex: 1; }
-    .input-code {
-      width: 100%; max-width: 320px; padding: 14px; border-radius: 12px; border: 2px solid var(--surface-light);
-      background: var(--surface); color: var(--text); font-size: 1.2rem; text-align: center; letter-spacing: 2px; outline: none;
-    }
-    .input-code:focus { border-color: var(--gold); }
-    .btn-primary {
-      background: var(--gold); color: #000; font-weight: 700; border: none; padding: 14px 32px;
-      border-radius: 12px; font-size: 1rem; cursor: pointer; width: 100%; max-width: 320px; transition: background 0.2s;
-    }
-    .btn-primary:active { background: var(--gold-hover); }
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.5));
+            }
+            to {
+                filter: drop-shadow(0 0 15px rgba(255, 0, 127, 0.8));
+            }
+        }
 
-    /* Search & Tabs */
-    .search-box { position: relative; width: 100%; }
-    .search-box input {
-      width: 100%; padding: 12px 16px 12px 42px; border-radius: 12px; border: 1px solid var(--surface-light);
-      background: var(--surface); color: var(--text); font-size: 0.95krem; outline: none;
-    }
-    .search-box input:focus { border-color: var(--gold); }
-    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .intro-box {
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
 
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-    .tab-btn {
-      background: var(--surface); border: 1px solid var(--surface-light); color: var(--text-muted);
-      padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap;
-    }
-    .tab-btn.active { background: var(--gold); color: #000; border-color: var(--gold); }
+        .intro-box p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
 
-    /* Song Lists */
-    .section-title { font-size: 1rem; font-weight: 700; color: var(--gold); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-    .song-list { display: flex; flex-direction: column; gap: 8px; }
-    .song-card {
-      background: var(--surface); border: 1px solid var(--surface-light); border-radius: 12px;
-      padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .song-info { flex: 1; min-width: 0; }
-    .song-title { font-weight: 700; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .song-artist { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .btn-add {
-      background: rgba(139, 92, 246, 0.2); color: var(--purple); border: 1px solid var(--purple);
-      padding: 6px 14px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
-    }
-    .btn-add:active { background: var(--purple); color: #fff; }
-    .btn-del {
-      background: rgba(239, 68, 68, 0.2); color: var(--danger); border: 1px solid var(--danger);
-      padding: 6px 10px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
-    }
+        .intro-box span {
+            color: #00f2fe;
+            font-weight: 600;
+        }
 
-    /* Remote Nav Bar */
-    .mob-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
-      border-top: 1px solid var(--surface-light); display: flex; justify-content: space-around;
-      padding: 10px 0; z-index: 30; max-width: 600px; margin: 0 auto;
-    }
-    .nav-item {
-      background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column;
-      align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 600; cursor: pointer; flex: 1;
-    }
-    .nav-item.active { color: var(--gold); }
-    .nav-item svg { width: 22px; height: 22px; fill: currentColor; }
+        .main-container {
+            max-width: 1200px;
+            width: 90%;
+            margin: 0 auto 50px auto;
+            background: rgba(15, 10, 30, 0.6);
+            border: 2px solid rgba(255, 0, 127, 0.3);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(121, 40, 202, 0.2), inset 0 0 20px rgba(0, 242, 254, 0.1);
+            backdrop-filter: blur(15px);
+            flex: 1;
+        }
 
-    /* Modal / Controls overlay */
-    .control-panel {
-      background: var(--surface); border-radius: 16px; padding: 16px; border: 1px solid var(--surface-light);
-      display: flex; flex-direction: column; gap: 16px;
-    }
-    .control-row { display: flex; gap: 10px; justify-content: center; }
-    .btn-control {
-      flex: 1; background: var(--surface-light); color: var(--text); border: none; padding: 12px;
-      border-Nradius: 10px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .btn-control:active { background: var(--gold); color: #000; }
-  </style>
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .app-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .app-card:hover::before {
+            left: 100%;
+        }
+
+        .app-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #ff007f;
+            box-shadow: 0 15px 30px rgba(255, 0, 127, 0.3), 0 0 20px rgba(0, 242, 254, 0.2);
+            background: linear-gradient(135deg, rgba(255, 0, 127, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
+        }
+
+        .app-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff007f, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.3s ease;
+        }
+
+        .app-card:hover .app-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .app-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .app-desc {
+            font-size: 0.9rem;
+            color: #b0b0b0;
+        }
+
+        /* Ticker Footer */
+        footer {
+            background: rgba(5, 2, 15, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 0;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            box-sizing: border-box;
+        }
+
+        .ticker {
+            display: inline-block;
+            animation: ticker 25s linear infinite;
+        }
+
+        .ticker-item {
+            display: inline-block;
+            padding: 0 30px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ff007f, #00f2fe, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: colorShift 2s infinite alternate, pulseText 1s ease-in-out infinite;
+            letter-spacing: 3px;
+        }
+
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        @keyframes pulseText {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes colorShift {
+            0% { filter: drop-shadow(0 0 8px rgba(255, 0, 127, 0.8)); }
+            100% { filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.8)); }
+        }
+
+        @media (max-width: 768px) {
+            .logo-title {
+                font-size: 2rem;
+            }
+            .main-container {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- ================= TV VIEW ================= -->
-  <div id="tv-view">
-    <div id="tv-header">
-      <div class="brand-title">HẢI YẾN KARAOKE</div>
-      <div class="room-badge" id="tv-room-code">PHÒNG: ----</div>
-    </div>
-
-    <div id="player-container"></div>
-
-    <div id="tv-standby">
-      <h1>HẢI YẾN KARAOKE</h1>
-      <p>Hệ thống Karaoke Gia Đình Chất Lượng Cao</p>
-      <div class="qr-box-large" id="tv-qrcode"></div>
-      <p style="font-size: 0.95rem; color: var(--text-muted);">Quét mã QR hoặc nhập mã phòng trên điện thoại để chọn bài</p>
-      <button class="btn-start-tv" onclick="initTvSystem()">BẮT ĐẦU HỆ THỐNG</button>
-    </div>
-
-    <div id="tv-qr-corner">
-      <div id="tv-qrcode-small"></div>
-      <span>QUÉT CHỌN BÀI</span>
-    </div>
-
-    <div id="tv-ticker">
-      <div class="ticker-item"><span class="ticker-label">Đang phát:</span><span id="tv-now-playing">Chưa có bài hát</span></div>
-      <div class="ticker-item"><span class="ticker-label">Tiếp theo:</span><span id="tv-next-playing">Trống</span></div>
-    </div>
-  </div>
-
-  <!-- ================= MOBILE REMOTE VIEW ================= -->
-  <div id="mobile-view" class="hidden">
-    <div class="mob-header">
-      <div class="brand-title">HẢI YẾN KARAOKE</div>
-      <div class="conn-status">
-        <div class="dot" id="conn-dot"></div>
-        <span id="conn-text">Chưa kết nối</span>
-      </div>
-    </div>
-
-    <!-- Connect Screen -->
-    <div id="connect-screen">
-      <h2 style="color: var(--gold); font-size: 1.5rem;">ĐIỀU KHIỂN KARAOKE</h2>
-      <p style="color: var(--text-muted); font-size: 0.95rem;">Nhập mã phòng hiển thị trên màn hình TV để kết nối</p>
-      <input type="text" id="room-input" class="input-code" placeholder="MÃ PHÒNG" maxlength="6">
-      <button class="btn-primary" onclick="connectToTv()">KẾT NỐI NGAY</button>
-    </div>
-
-    <!-- Main Remote Interface -->
-    <div id="remote-interface" class="mob-content hidden">
-      <!-- Tab 1: Search & Add -->
-      <div id="tab-search" class="tab-content">
-        <div class="search-box" style="margin-bottom: 14px;">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="search-input" placeholder="Tìm tên bài hát, ca sĩ..." oninput="handleSearch()">
+    <header>
+        <h1 class="logo-title"><i class="fa-solid fa-microphone-lines"></i> ỨNG DỤNG KARAOKE HẢI YẾN</h1>
+        <div class="intro-box">
+            <p>Chào mừng bạn đến với hệ sinh thái giải trí đỉnh cao của <span>Hải Yến Karaoke</span>! Nơi tổng hợp các ứng dụng web karaoke hiện đại, mượt khoẻ và sống động nhất. Thả ga ca hát, kết nối âm nhạc mọi lúc mọi nơi chỉ với một cú click.</p>
         </div>
-        <div class="tabs" style="margin-bottom: 14px;">
-          <button class="tab-btn active" onclick="filterGenre('all')">Tất cả</button>
-          <button class="tab-btn" onclick="filterGenre('Nhạc Trẻ')">Nhạc Trẻ</button>
-          <button class="tab-btn" onclick="filterGenre('Bolero')">Bolero</button>
-          <button class="tab-btn" onclick="filterGenre('Remix')">Remix</button>
-          <button class="tab-btn" onclick="filterGenre('Trữ Tình')">Trữ Tình</button>
-        </div>
-        <div class="section-title">Danh sách bài hát</div>
-        <div class="song-list" id="search-results"></div>
-      </div>
+    </header>
 
-      <!-- Tab 2: Playlist Queue -->
-      <div id="tab-playlist" class="tab-content hidden">
-        <div class="section-title">Bài hát đang chờ (<span id="queue-count">0</span>)</div>
-        <div class="song-list" id="queue-list"></div>
-      </div>
+    <div class="main-container">
+        <div class="apps-grid">
+            <!-- App 1 -->
+            <a href="https://haiyenkaraok-z5kedqwz.manus.space" target="_blank" class="app-card">
+                <div class="app-icon"><i class="fa-solid fa-compact-disc"></i></div>
+                <div class="app-title">Hải Yến Karaoke Pro 1</div>
+                <div class="app-desc">Phòng hát trực tuyến chất lượng cao, âm thanh sống động.</div>
+            </a>
 
-      <!-- Tab 3: Remote Controls -->
-      <div id="tab-controls" class="tab-content hidden">
-        <div class="control-panel">
-          <div class="section-title" style="margin:0;">Điều khiển phát nhạc</div>
-          <div class="control-row">
-            <button class="btn-control" onclick="sendCommand('pause')">⏸ Tạm dừng</button>
-            <button class="btn-control" onclick="sendCommand('resume')">▶ Tiếp tục</button>
-          </div>
-          <div class="control-row">
-            <button class="btn-control" onclick="sendCommand('skip')">⏭ Bỏ qua bài</button>
-            <button class="btn-control" style="color: var(--danger);" onclick="sendCommand('stop')">⏹ Dừng hẳn</button>
-          </div>
-          <div class="section-title" style="margin:0; margin-top: 10px;">Âm lượng Micro / Nhạc</div>
-          <div class="control-row">
-            <button class="btn-control" onclick="sendCommand('vol-down')">🔊 Giảm (-)</button>
-            <button class="btn-control" onclick="sendCommand('vol-up')">🔊 Tăng (+)</button>
-          </div>
+            <!-- App 2 -->
+            <a href="https://haiyenktv-yf4dxtms.manus.space" target="_blank" class="app-card">
+                <div class="app-icon"><i class="fa-solid fa-music"></i></div>
+                <div class="app-title">Hải Yến KTV VIP</div>
+                <div class="app-desc">Kho beat nhạc khổng lồ, cập nhật các bản hit mới nhất.</div>
+            </a>
+
+            <!-- App 3 -->
+            <a href="https://haiyenktv-k4nbxs6g.manus.space" target="_blank" class="app-card">
+                <div class="app-icon"><i class="fa-solid fa-radio"></i></div>
+                <div class="app-title">Hải Yến Studio</div>
+                <div class="app-desc">Trải nghiệm không gian karaoke chuẩn phòng thu chuyên nghiệp.</div>
+            </a>
+
+            <!-- App 4 -->
+            <a href="https://hatvui-7s2qjvsp.manus.space" target="_blank" class="app-card">
+                <div class="app-icon"><i class="fa-solid fa-face-laugh-beam"></i></div>
+                <div class="app-title">Hát Vui Together</div>
+                <div class="app-desc">Giao lưu ca hát giải trí vui vẻ cùng bạn bè bốn phương.</div>
+            </a>
+
+            <!-- App 5 -->
+            <a href="https://haiyenkaraok-v7mrdekj.manus.space" target="_blank" class="app-card">
+                <div class="app-icon"><i class="fa-solid fa-record-vinyl"></i></div>
+                <div class="app-title">Hải Yến Remix</div>
+                <div class="app-desc">Thế giới nhạc điện tử, remix sôi động cực chất.</div>
+            </a>
+
+            <!-- App 6 -->
+            <a href="https://haiyenkaraok-qfislxuo.manus.space" target="_blank" class="app-card">
+                <div class="app-icon"><i class="fa-solid fa-guitar"></i></div>
+                <div class="app-title">Hải Yến Acoustic</div>
+                <div class="app-desc">Nơi thăng hoa cảm xúc cùng những giai điệu mộc mạc.</div>
+            </a>
+
+            <!-- App 7 -->
+            <a href="https://haiyen-4v6wfx9h.manus.space" target="_blank" class="app-card">
+                <div class="app-icon"><i class="fa-solid fa-star"></i></div>
+                <div class="app-title">Hải Yến All-In-One</div>
+                <div class="app-desc">Trạm giải trí tổng hợp tất cả các tiện ích đặc sắc nhất.</div>
+            </a>
         </div>
-      </div>
     </div>
 
-    <!-- Navigation bar -->
-    <div id="mob-nav" class="mob-nav hidden">
-      <button class="nav-item active" onclick="switchTab('search', this)">
-        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-        Chọn bài
-      </button>
-      <button class="nav-item" onclick="switchTab('playlist', this)">
-        <svg viewBox="0 0 24 24"><path d="M4 10h12v2H4zm0-4h12v2H4zm0 8h8v2H4zm10 0v6l5-3-5-3z"/></svg>
-        Đã chọn
-      </button>
-      <button class="nav-item" onclick="switchTab('controls', this)">
-        <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-        Điều khiển
-      </button>
-    </div>
-  </div>
+    <footer>
+        <div class="ticker-wrap">
+            <div class="ticker">
+                <span class="ticker-item"><i class="fa-solid fa-crown"></i> HẢI YẾN KARAOKE <i class="fa-solid fa-crown"></i></span>
+                <span class="ticker-item"><i class="fa-solid fa-fire"></i> HẢI YẾN KTV <i class="fa-solid fa-fire"></i></span>
+                <span class="ticker-item"><i class="fa-solid fa-headphones-simple"></i> THẾ GIỚI ÂM NHẠC ĐỈNH CAO <i class="fa-solid fa-headphones-simple"></i></span>
+                <span class="ticker-item"><i class="fa-solid fa-crown"></i> HẢI YẾN KARAOKE <i class="fa-solid fa-crown"></i></span>
+                <span class="ticker-item"><i class="fa-solid fa-fire"></i> HẢI YẾN KTV <i class="fa-solid fa-fire"></i></span>
+                <span class="ticker-item"><i class="fa-solid fa-headphones-simple"></i> THẾ GIỚI ÂM NHẠC ĐỈNH CAO <i class="fa-solid fa-headphones-simple"></i></span>
+            </div>
+        </div>
+    </footer>
 
-  <!-- YouTube API script -->
-  <script src="https://www.youtube.com/iframe_api"></script>
-
-  <script>
-    // --- Mock Data ---
-    const songsData = [
-      { id: "L_LUpnjgPso", title: "Em Của Ngày Hôm Qua", artist: "Sơn Tùng M-TP", genre: "Nhạc Trẻ" },
-      { id: "721_Z_b_g7A", title: "Nơi Này Có Anh", artist: "Sơn Tùng M-TP", genre: "Nhạc Trẻ" },
-      { id: "450p7goxZqg", title: "Hồng颜 - Sầu Hồng Nguyệt", artist: "Remix Hot", genre: "Remix" },
-      { id: "1q82qZsnK70", title: "Độ Tộc 2", artist: "Masew x Pháo x Mixi", genre: "Nhạc Trẻ" },
-      { id: "V-_O7nl0Ii0", title: "Về Đâu Tác Giả Ơi", artist: "Quang Lê", genre: "Bolero" },
-      { id: "365Y1x_1d_A", title: "Sầu Tím Thiệp Hồng", artist: "Đan Nguyên x Quang Lê", genre: "Trữ Tình" },
-      { id: "9bZkp7q19f0", title: "GANGNAM STYLE", artist: "PSY", genre: "Remix" }
-    ];
-
-    let peer = null;
-    let conn = null;
-    let isTvMode = true;
-    let roomCode = "";
-    let player = null;
-    let playlist = [];
-    let currentSong = null;
-    let isApiReady = false;
-
-    // Detect Mode
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('mode') === 'remote') {
-      isTvMode = false;
-      document.getElementById('tv-view').classList.add('hidden');
-      document.getElementById('mobile-view').classList.remove('hidden');
-    }
-
-    // --- TV SYSTEM INITIALIZATION ---
-    function initTvSystem() {
-      roomCode = Math.floor(100000 + Math.random() * 900000).toString();
-      document.getElementById('tv-room-code').innerText = `PHÒNG: ${roomCode}`;
-      document.getElementById('tv-standby').style.display = 'none';
-
-      // Generate QR Code Links
-      const remoteUrl = window.location.origin + window.location.pathname + '?mode=remote';
-      
-      document.getElementById('tv-qrcode').innerHTML = "";
-      new QRCode(document.getElementById('tv-qrcode'), { text: remoteUrl + "#" + roomCode, width: 180, height: 180 });
-
-      document.getElementById('tv-qrcode-small').innerHTML = "";
-      new QRCode(document.getElementById('tv-qrcode-small'), { text: remoteUrl + "#" + roomCode, width: 80, height: 80 });
-
-      // Init PeerJS Server
-      peer = new Peer('hy_karaoke_' + roomCode);
-      peer.on('connection', (connection) => {
-        conn = connection;
-        setupTvConnectionListeners();
-        document.getElementById('tv-qr-corner').style.opacity = '0'; // Hide QR corner when connected
-      });
-    }
-
-    function setupTvConnectionListeners() {
-      conn.on('data', (data) => {
-        handleRemoteCommand(data);
-      });
-      conn.on('close', () => {
-        document.getElementById('tv-qr-corner').style.opacity = '1';
-      });
-    }
-
-    // --- YOUTUBE PLAYER INTEGRATION ---
-    function onYouTubeIframeAPIReady() {
-      isApiReady = true;
-    }
-
-    function playSongOnTv(song) {
-      currentSong = song;
-      document.getElementById('tv-now-playing').innerText = `${song.title} - ${song.artist}`;
-      updateTvTickerNext();
-
-      if (!player) {
-        player = new YT.Player('player-container', {
-          height: '100%',
-          width: '100%',
-          videoId: song.id,
-          playerVars: { 'autoplay': 1, 'controls': 0, 'disablekb': 1, 'fs': 0, 'modestbranding': 1, 'iv_load_policy': 3 },
-          events: {
-            'onReady': (event) => event.target.playVideo(),
-            'onStateChange': onPlayerStateChange
-          }
-        });
-      } else {
-        player.loadVideoById(song.id);
-      }
-    }
-
-    function onPlayerStateChange(event) {
-      // If video ends (-1 unstarted, 0 ended, 1 playing, 2 paused)
-      if (event.data === YT.PlayerState.ENDED) {
-        playNextSong();
-      }
-    }
-
-    function playNextSong() {
-      if (playlist.length > 0) {
-        const next = playlist.shift();
-        playSongOnTv(next);
-        syncQueueToMobile();
-      } else {
-        currentSong = null;
-        document.getElementById('tv-now-playing').innerText = "Chưa có bài hát";
-        document.getElementById('tv-next-playing').innerText = "Trống";
-        if (player) player.stopVideo();
-      }
-    }
-
-    function updateTvTickerNext() {
-      const nextTitle = playlist.length > 0 ? `${playlist[0].title} - ${playlist[0].artist}` : "Trống";
-      document.getElementById('tv-next-playing').innerText = nextTitle;
-    }
-
-    // --- REMOTE COMMAND HANDLER (TV SIDE) ---
-    function handleRemoteCommand(data) {
-      if (data.type === 'ADD_SONG') {
-        playlist.push(data.song);
-        if (!currentSong) {
-          playNextSong();
-        } else {
-          updateTvTickerNext();
-        }
-        syncQueueToMobile();
-      } else if (data.type === 'REMOVE_SONG') {
-        playlist.splice(data.index, 1);
-        updateTvTickerNext();
-        syncQueueToMobile();
-      } else if (data.type === 'CONTROL') {
-        if (!player) return;
-        if (data.action === 'pause') player.pauseVideo();
-        if (data.action === 'resume') player.playVideo();
-        if (data.action === 'skip') playNextSong();
-        if (data.action === 'stop') {
-          player.stopVideo();
-          currentSong = null;
-          document.getElementById('tv-now-playing').innerText = "Chưa có bài hát";
-        }
-      }
-    }
-
-    function syncQueueToMobile() {
-      if (conn && conn.open) {
-        conn.send({ type: 'SYNC_QUEUE', playlist: playlist, current: currentSong });
-      }
-    }
-
-
-    // ================= MOBILE REMOTE SCRIPT =================
-    
-    // Check auto-fill room code from URL hash
-    window.addEventListener('DOMContentLoaded', () => {
-      if (!isTvMode) {
-        const hash = window.location.hash.substring(1);
-        if (hash) {
-          document.getElementById('room-input').value = hash;
-          connectToTv();
-        }
-      }
-      renderSongList(songsData, 'search-results');
-    });
-
-    function connectToTv() {
-      const code = document.getElementById('room-input').value.trim();
-      if (code.length !== 6) {
-        alert("Vui lòng nhập đúng 6 chữ số mã phòng!");
-        return;
-      }
-
-      document.getElementById('conn-text').innerText = "Đang kết nối...";
-      
-      peer = new Peer();
-      peer.on('open', () => {
-        conn = peer.connect('hy_karaoke_' + code);
-        
-        conn.on('open', () => {
-          document.getElementById('conn-dot').classList.add('connected');
-          document.getElementById('conn-text').innerText = "Đã kết nối";
-          document.getElementById('connect-screen').classList.add('hidden');
-          document.getElementById('remote-interface').classList.remove('hidden');
-          document.getElementById('mob-nav').classList.remove('hidden');
+    <script>
+        // Hiệu ứng tương tác nhỏ cho các card ứng dụng khi nhấp chuột
+        document.querySelectorAll('.app-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                // Tạo hiệu ứng sóng nhẹ khi click
+                let ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.background = 'rgba(255, 255, 255, 0.4)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'rippleAnim 0.6s linear';
+                ripple.style.pointerEvents = 'none';
+                
+                let rect = card.getBoundingClientRect();
+                let size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${e.clientX - rect.left - size/2}px`;
+                ripple.style.top = `${e.clientY - rect.top - size/2}px`;
+                
+                card.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
         });
 
-        conn.on('data', (data) => {
-          if (data.type === 'SYNC_QUEUE') {
-            updateQueueUI(data.playlist);
-          }
-        });
-
-        conn.on('error', () => {
-          alert("Không thể kết nối đến phòng!");
-          document.getElementById('conn-text').innerText = "Lỗi kết nối";
-        });
-      });
-    }
-
-    function switchTab(tabId, el) {
-      document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      
-      document.getElementById('tab-' + tabId).classList.remove('hidden');
-      el.classList.add('active');
-    }
-
-    function renderSongList(list, elementId, isQueue = false) {
-      const container = document.getElementById(elementId);
-      container.innerHTML = "";
-
-      if (list.length === 0) {
-        container.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 20px;">Không có bài hát nào</div>`;
-        return;
-      }
-
-      list.forEach((song, index) => {
-        const card = document.createElement('div');
-        card.className = 'song-card';
-        card.innerHTML = `
-          <div class="song-info">
-            <div class="song-title">${song.title}</div>
-            <div class="song-artist">${song.artist} • ${song.genre}</div>
-          </div>
-          ${isQueue ? 
-            `<button class="btn-del" onclick="removeQueue(${index})">Xóa</button>` : 
-            `<button class="btn-add" onclick='addSong(${JSON.stringify(song)})'>Chọn</button>`
-          }
+        // Thêm CSS động cho hiệu ứng ripple
+        const styleSheet = document.createElement("style");
+        styleSheet.type = "text/css";
+        styleSheet.innerHTML = `
+            @keyframes rippleAnim {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+            .app-card {
+                position: relative;
+                overflow: hidden;
+            }
         `;
-        container.appendChild(card);
-      });
-    }
-
-    function handleSearch() {
-      const keyword = document.getElementById('search-input').value.toLowerCase();
-      const filtered = songsData.filter(s => s.title.toLowerCase().includes(keyword) || s.artist.toLowerCase().includes(keyword));
-      renderSongList(filtered, 'search-results');
-    }
-
-    function filterGenre(genre) {
-      document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
-      event.target.classList.add('active');
-
-      if (genre === 'all') {
-        renderSongList(songsData, 'search-results');
-      } else {
-        const filtered = songsData.filter(s => s.genre === genre);
-        renderSongList(filtered, 'search-results');
-      }
-    }
-
-    function addSong(song) {
-      if (conn && conn.open) {
-        conn.send({ type: 'ADD_SONG', song: song });
-        // Visual feedback alert/toast can be added here
-      } else {
-        alert("Mất kết nối với TV!");
-      }
-    }
-
-    function removeQueue(index) {
-      if (conn && conn.open) {
-        conn.send({ type: 'REMOVE_SONG', index: index });
-      }
-    }
-
-    function updateQueueUI(playlist) {
-      document.getElementById('queue-count').innerText = playlist.length;
-      renderSongList(playlist, 'queue-list', true);
-    }
-
-    function sendCommand(action) {
-      if (conn && conn.open) {
-        conn.send({ type: 'CONTROL', action: action });
-      } else {
-        alert("Mất kết nối với TV!");
-      }
-    }
-  </script>
+        document.head.appendChild(styleSheet);
+    </script>
 </body>
 </html>
